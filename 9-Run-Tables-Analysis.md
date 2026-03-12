@@ -1,4 +1,4 @@
-# 9 — Run Tables Analysis
+# Run Tables Analysis
 
 Load **Salmonellosis.json** first (see [8 — Load a Sample Dataset](8-Load-a-Sample-Dataset)), then:
 
