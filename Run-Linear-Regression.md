@@ -1,6 +1,6 @@
 # Run Linear Regression
 
-Load **BabyBloodPressure.json** first (see [8 — Load a Sample Dataset](8-Load-a-Sample-Dataset)), then:
+Load **BabyBloodPressure.json** first (see [Load a Sample Dataset](Load-a-Sample-Dataset)), then:
 
 1. In the left sidebar, click **Linear Regression**
 2. In the **Outcome Variable** dropdown, select **`SystolicBlood`**
