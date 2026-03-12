@@ -1,4 +1,4 @@
-# 11 — Run Log-Binomial Regression
+# Run Log-Binomial Regression
 
 Load **Salmonellosis.json** first (see [8 — Load a Sample Dataset](8-Load-a-Sample-Dataset)), then:
 
