@@ -1,6 +1,6 @@
 # Run Frequencies Analysis
 
-Load **AgeWithCount.json** first (see [Load a Sample Dataset](8-Load-a-Sample-Dataset)), then:
+Load **AgeWithCount.json** first (see [Load a Sample Dataset](Load-a-Sample-Dataset)), then:
 
 1. In the left sidebar, click **Frequencies Analysis**
 2. In the **Frequency Of** list, select **`Age`**
