@@ -1,6 +1,6 @@
 # Run Log-Binomial Regression
 
-Load **Salmonellosis.json** first (see [8 — Load a Sample Dataset](8-Load-a-Sample-Dataset)), then:
+Load **Salmonellosis.json** first (see [Load a Sample Dataset](Load-a-Sample-Dataset)), then:
 
 1. In the left sidebar, click **Log-Binomial Regression**
 2. In the **Outcome Variable** dropdown, select **`Ill`**
