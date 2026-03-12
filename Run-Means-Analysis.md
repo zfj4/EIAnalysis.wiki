@@ -1,6 +1,6 @@
 # Run Means Analysis
 
-Load **Oswego.json** first (see [8 — Load a Sample Dataset](8-Load-a-Sample-Dataset)), then:
+Load **Oswego.json** first (see [Load a Sample Dataset](Load-a-Sample-Dataset)), then:
 
 1. In the left sidebar, click **Means Analysis**
 2. In the **Means Of** dropdown, select **`AGE`**
