@@ -1,4 +1,4 @@
-# 13 — Run Means Analysis
+# Run Means Analysis
 
 Load **Oswego.json** first (see [8 — Load a Sample Dataset](8-Load-a-Sample-Dataset)), then:
 
