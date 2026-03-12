@@ -1,4 +1,4 @@
-# 8 — Load a Sample Dataset
+# Load a Sample Dataset
 
 1. On the home screen, click **Choose File**
 2. Navigate to the `sample_data` folder inside the project directory
