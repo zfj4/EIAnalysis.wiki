@@ -1,4 +1,4 @@
-# 10 — Run Logistic Regression
+# Run Logistic Regression
 
 Load **Salmonellosis.json** first (see [8 — Load a Sample Dataset](8-Load-a-Sample-Dataset)), then:
 
