@@ -1,4 +1,4 @@
-# 12 — Run Linear Regression
+# Run Linear Regression
 
 Load **BabyBloodPressure.json** first (see [8 — Load a Sample Dataset](8-Load-a-Sample-Dataset)), then:
 
