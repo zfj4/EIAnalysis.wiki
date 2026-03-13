@@ -11,3 +11,4 @@ Sample walkthroughs for each analysis available in EIAnalysis.
 - [Run Linear Regression](Run-Linear-Regression)
 - [Run Logistic Regression](Run-Logistic-Regression)
 - [Run Log-Binomial Regression](Run-Log-Binomial-Regression)
+- [Run Filter](Run-Filter)
