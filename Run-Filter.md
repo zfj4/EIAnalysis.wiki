@@ -8,9 +8,25 @@ Load any dataset first (see [Load a Sample Dataset](Load-a-Sample-Dataset)), the
 2. In the **Variable** dropdown, select the variable to filter on
 3. In the **Condition** dropdown, select an operator
 4. If a comparison value is required, enter or select it
-5. Click **Filter**
+5. Optionally click **+ Add OR condition** to add more conditions to this filter
+6. Click **Filter**
 
-The filter is applied immediately. The analysis panel shows the active filter(s) and the number of rows remaining in the working dataset.
+## Filter Definitions and logic
+
+Each time you click **Filter**, you create one **Filter Definition**. The working dataset is narrowed to rows that satisfy that definition, and all subsequent analyses run on the reduced dataset.
+
+**Within a Filter Definition** — multiple conditions are combined with **OR**: a row is kept if it satisfies *any* of the conditions.
+
+**Between Filter Definitions** — successive definitions are combined with **AND**: each new definition is applied to the already-filtered dataset.
+
+Example:
+
+| Step | Action | Logic |
+|---|---|---|
+| 1 | Filter: `age >= 30` OR `age is missing` | Keeps rows where age ≥ 30 or age is blank |
+| 2 | Filter: `outcome is equal to Yes` | Of those, keeps only rows where outcome = Yes |
+
+Steps 1 and 2 together are equivalent to: *(age ≥ 30 OR age is missing)* **AND** *(outcome = Yes)*
 
 ## Operators
 
@@ -31,10 +47,6 @@ The filter is applied immediately. The analysis panel shows the active filter(s)
 - For **is equal to** / **is not equal to** when the variable has five or fewer distinct values: a dropdown of possible values is shown.
 - Otherwise: a free-text input is shown.
 
-## Applying multiple filters
-
-Each time you click **Filter**, the new condition is applied to the already-filtered dataset (AND logic). The active filters panel shows all conditions in effect.
-
 ## Clearing filters
 
-Click **Clear Filters** in the left sidebar under **Management** to remove all filters and restore the full original dataset.
+Click **Clear Filters** in the left sidebar under **Management** to remove all Filter Definitions and restore the full original dataset.
