@@ -224,4 +224,43 @@ The near-universal exposure (299 of 309 attendees ate eggs in some form) also ex
 
 ---
 
+## Step 10 — Building a Complex Filter with OR and AND
+
+The Filter tool supports combining conditions using both OR (within a single filter definition) and AND (between separate filter definitions). This lets you construct expressions like **(ChefSalad = True OR EggSaladSandwich = True) AND Ill = 1** — which should isolate exactly the 192 attendees in the top-left cell of the AteEggs × Ill table from Step 9.
+
+Click **Filter** in the sidebar. Select **ChefSalad** as the Variable, **is equal to** as the Condition, and **True** as the Value. Before clicking Filter, click **+ Add OR condition**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/ComplexFilterA.jpg" width="700" alt="Filter Data form with ChefSalad is equal to True and the + Add OR condition link visible">
+
+A second set of condition fields appears below an **— OR —** divider. Select **EggSaladSandwich** as the Variable, **is equal to** as the Condition, and **True** as the Value. Now click **Filter**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/ComplexFilterB.jpg" width="700" alt="Filter Data form with ChefSalad OR EggSaladSandwich both equal to True">
+
+The filter is applied. The Active Filters panel shows both conditions joined by **or**, and the working dataset is reduced to **299 rows** — everyone who ate chef salad, egg salad sandwich, or both. This matches the total row of the exposed group in the AteEggs table.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/ComplexFilterC.jpg" width="700" alt="Filter Applied showing ChefSalad or EggSaladSandwich is equal to True with 299 rows">
+
+Now click **← Add another filter** in the top-right corner. The current active filter is displayed at the top, and a fresh filter form appears below it. Select **Ill** as the Variable, **is equal to** as the Condition, and **1** as the Value. Click **Filter**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/ComplexFilterD.jpg" width="700" alt="Add another filter form showing the active OR filter above and the new Ill = 1 condition below">
+
+The second filter is applied with AND logic — a row must satisfy the first filter definition *and* the second. The Active Filters panel now shows the full expression:
+
+> **ChefSalad** is equal to True
+> or **EggSaladSandwich** is equal to True
+> AND
+> **Ill** is equal to 1
+
+The working dataset is reduced to **192 rows**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/ComplexFilterE.jpg" width="700" alt="Filter Applied showing the full compound filter with 192 rows in working dataset">
+
+192 is exactly the count in the top-left cell of the Step 9 contingency table — exposed attendees who became ill. The filter has reproduced that subgroup precisely.
+
+This illustrates the two levels of filter logic: **OR conditions** are added within a single filter definition using **+ Add OR condition**, and **AND conditions** are added between separate filter definitions using **← Add another filter**. The structure is `(condition1 OR condition2 ...) AND (condition3 OR condition4 ...) AND ...`.
+
+Before moving on, click **Clear Filters** to restore the full 309-row dataset.
+
+---
+
 *More steps coming soon.*
