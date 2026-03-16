@@ -156,4 +156,38 @@ Bartlett's test for unequal variances is not significant (p = 0.994), confirming
 
 ---
 
+## Step 8 — Which Food Was Responsible?
+
+With 14 food items served at the picnic, we need an efficient way to screen all of them for an association with illness. **Tables Analysis** is ideal for this: it produces a 2×2 contingency table and a full set of statistics — odds ratio, risk ratio, risk difference, chi-square tests — for each exposure variable against the outcome. Selecting all 14 foods at once produces individual tables for each food and a sortable summary table at the end.
+
+Click **Tables Analysis** in the sidebar. Select **Ill** as the **Outcome Variable**. In the **Exposure Variables** checklist, select all 14 picnic menu items: `CaesarSalad`, `ChefSalad`, `ChocolateChipCookies`, `EggSaladSandwich`, `GardenSalad`, `GrilledCheese`, `GrilledChickenSandwich`, `HamCheese`, `IcedTea`, `PBJ`, `PeanutButterCookies`, `PotatoChips`, `Reuben`, and `Water`. Click **Run Analysis**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/TablesMenu.jpg" width="700" alt="Tables Analysis form with Ill as outcome and food exposure variables checked">
+
+The results page shows a 2×2 table and statistics for each food in turn. The first is **CaesarSalad**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/TablesSingleTableAnalysis.jpg" width="700" alt="Contingency table and Single Table Analysis for Ill by CaesarSalad">
+
+Of the 68 attendees who ate Caesar salad, 46 (68%) became ill. Of the 241 who did not, 147 (61%) became ill. The odds ratio is 1.34 and the risk ratio is 1.11 — a modest positive association, but the 95% confidence intervals for both include 1.0, indicating no statistically significant association.
+
+The chi-square tests confirm this.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/TablesChiSquare.jpg" width="700" alt="Chi-square tests for Ill by CaesarSalad, all non-significant">
+
+All p-values are well above 0.05 (uncorrected χ² p = 0.32, Fisher exact 2-tail p = 0.40). Caesar salad does not appear to be the vehicle.
+
+The same pattern repeats for most foods individually. Rather than reading through 14 tables, scroll to the bottom where the **Summary** table compares all 14 exposures side by side, sorted alphabetically by default.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/TablesSummary.jpg" width="700" alt="Summary table showing odds ratios and risk ratios for all 14 food exposures, sorted alphabetically">
+
+The summary shows odds ratios and risk ratios with their 95% confidence intervals for every food at a glance. Most risk ratios are clustered near 1.0 and all confidence intervals include 1.0. Click the **Risk Ratio** column header to sort by descending risk ratio, which immediately brings the strongest candidates to the top.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/TablesSummarySorted.jpg" width="700" alt="Summary table sorted by Risk Ratio descending, with ChefSalad and EggSaladSandwich at the top">
+
+Sorted by risk ratio, **ChefSalad** (RR 1.22, 95% CI 0.97–1.52) and **EggSaladSandwich** (RR 1.18, 95% CI 1.00–1.40) rise to the top. Both confidence intervals nearly exclude 1.0 — EggSaladSandwich's lower bound is 0.997, just touching it. Both foods contain eggs, which is a notable pattern. At the other end, **HamCheese** (RR 0.78) and **Water** (RR 0.80, 95% CI 0.67–0.95) have risk ratios below 1.0, with Water's interval actually excluding 1.0 — suggesting that drinking water was associated with *lower* risk of illness, which may reflect that those who avoided water chose other beverages (some of which may have been vehicles).
+
+No single food is a clear, statistically significant winner from this unadjusted screening — but the egg-containing items (ChefSalad, EggSaladSandwich) are the strongest candidates and warrant further investigation with regression methods that can adjust for other exposures simultaneously.
+
+---
+
 *More steps coming soon.*
