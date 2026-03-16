@@ -101,4 +101,59 @@ The `Age` variable is missing for nearly all attendees, but the dataset does inc
 
 ---
 
+## Step 6 — Compute Age from Date of Birth
+
+The dataset includes `DOB` (date of birth) for every attendee. We can use **Add/Update Variable** to compute `Age` as the difference in years between `DOB` and the date of the picnic — May 5, 2012, the date used in the original Epi Info training dataset.
+
+Click **Add/Update Variable** in the sidebar. The form shows an **Assignment Type** dropdown and a **New Variable Name** field.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/AddUpdateMenu.jpg" width="700" alt="Add/Update Variable form with no assignment type selected">
+
+Open the **Assignment Type** dropdown. Two options are available: **Assigned Expression** (for arithmetic and logical expressions) and **Difference between Two Dates**. Select **Difference between Two Dates**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/AddUpdateSelectDateDiff.jpg" width="700" alt="Assignment Type dropdown open showing Assigned Expression and Difference between Two Dates">
+
+Additional fields appear for the date calculation. Fill them in as follows:
+
+- **Units** — select **Years**
+- **Start Date — Variable** — select **DOB**
+- **End Date — Or Literal Value** — type `05/05/2012`
+- **New Variable Name** — type `Age`
+
+Then click **Add/Update Variable**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/AddUpdateFormComplete.jpg" width="700" alt="Add/Update Variable form complete with DOB, 05/05/2012, Years, and Age filled in">
+
+The application confirms that variable `Age` has been updated across all 309 rows.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/AddUpdateAgePopulated.jpg" width="700" alt="Variable Updated confirmation showing Age updated for 309 rows">
+
+Because `Age` already existed in the dataset (with nearly all values missing), the tool has overwritten it — filling in a computed age for every row that has a valid `DOB`. We are now ready to rerun the Means Analysis with a complete dataset.
+
+---
+
+## Step 7 — Age Comparison with Complete Data
+
+Now that `Age` is populated for all 309 attendees, run **Means Analysis** again with **Age** as the Means Of variable and **Ill** as the Cross-tabulate variable.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/MeansAgeIllSimpleStats.jpg" width="700" alt="Means Analysis results for Age by Ill with all 309 observations">
+
+This time both groups have complete data: **116 not-ill** attendees (Ill=0) and **193 ill** attendees (Ill=1). The not-ill group has a mean age of **35.6 years** and the ill group a mean age of **31.7 years** — a difference of nearly 4 years. The standard deviations are nearly identical (≈11.3), suggesting the spread of ages is similar in both groups.
+
+Scrolling down, the **T-Test** and **ANOVA** results confirm that this difference is statistically significant.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/MeansAgeIllTTestANOVA.jpg" width="700" alt="T-Test and ANOVA results showing significant age difference between ill and not ill">
+
+Both the pooled t-test (p = 0.0039) and the Satterthwaite t-test (p = 0.0040) reject the null hypothesis of equal means. The ANOVA F-statistic (8.46, p = 0.0039) agrees. The 95% confidence interval for the mean difference (pooled method: 1.25 to 6.50 years) does not include zero, further confirming the finding.
+
+The **Bartlett's Test** and **Kruskal-Wallis** results round out the picture.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/MeansAgeIllBartlettWilcoxon.jpg" width="700" alt="Bartlett's test and Kruskal-Wallis results">
+
+Bartlett's test for unequal variances is not significant (p = 0.994), confirming that the two groups have homogeneous variances and that the pooled t-test and ANOVA were appropriate. The non-parametric Mann-Whitney / Wilcoxon test (Kruskal-Wallis H = 10.90, p = 0.001) also finds a highly significant difference, corroborating the parametric results without relying on a normality assumption.
+
+**Conclusion from this step:** Ill attendees were significantly younger on average than those who did not become ill (mean 31.7 vs. 35.6 years, p = 0.004). While age is associated with illness, this alone does not identify the source — we still need to examine the food exposures.
+
+---
+
 *More steps coming soon.*
