@@ -190,4 +190,38 @@ No single food is a clear, statistically significant winner from this unadjusted
 
 ---
 
+## Step 9 — Combining the Egg-Containing Foods
+
+The Tables Analysis screening identified ChefSalad and EggSaladSandwich as the two foods most strongly associated with illness — and both contain eggs. Rather than analyzing them separately, we can create a single combined variable, `AteEggs`, that is `True` for any attendee who ate either food. This collapses the egg exposure into one variable with more statistical power and a clearer epidemiologic interpretation.
+
+Click **Add/Update Variable** and select **Assigned Expression** as the Assignment Type. Enter the expression:
+
+```
+ChefSalad = True OR EggSaladSandwich = True
+```
+
+Set the **New Variable Name** to `AteEggs` and click **Add/Update Variable**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/AteEggsAdd.jpg" width="700" alt="Add/Update Variable form with the AteEggs expression entered">
+
+The application confirms that the new variable has been created across all 309 rows.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/AteEggsAdded.jpg" width="700" alt="Variable Created confirmation for AteEggs">
+
+Now run **Tables Analysis** with **Ill** as the Outcome Variable and **AteEggs** as the sole Exposure Variable.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/AteEggsTables.jpg" width="700" alt="Contingency table and Single Table Analysis for Ill by AteEggs">
+
+The 2×2 table tells a striking story. Of the **299 attendees** who ate chef salad, egg salad sandwich, or both, **192 (64.2%) became ill**. Of the only **10 attendees** who ate neither, just **1 (10%) became ill**. The odds ratio is **16.1** and the risk difference is **54 percentage points** — those who ate eggs were 54 points more likely to become ill than those who did not.
+
+The confidence intervals are wide because the unexposed group is so small (only 10 people), but the association is unmistakable. The chi-square tests confirm it.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/AteEggsTablesChiSq.jpg" width="700" alt="Chi-square tests for Ill by AteEggs, all highly significant">
+
+Every test is highly significant: uncorrected χ² p = 0.0005, Yates-corrected p = 0.0016, Fisher exact (2-tail) p = 0.0008. The egg-containing foods are clearly the vehicle for this outbreak.
+
+The near-universal exposure (299 of 309 attendees ate eggs in some form) also explains the high overall attack rate observed in Step 3: with 97% of attendees exposed to the vehicle, the outbreak was almost guaranteed to be large.
+
+---
+
 *More steps coming soon.*
