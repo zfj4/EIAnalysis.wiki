@@ -41,4 +41,22 @@ We are ready to begin the investigation.
 
 ---
 
+## Step 3 — How Many People Were Ill?
+
+Before looking at food exposures, we want a basic picture of the outbreak: how many of the 309 picnic attendees became ill?
+
+Click **Frequencies Analysis** in the left sidebar. The Frequencies Analysis form appears. In the **Frequency Of** list, scroll down and select **Ill**. Leave **Stratify By** and **Weight Variable** at their defaults (none) — stratification is useful when you want to break results down by a third variable, and weighting adjusts for unequal sampling, but neither is needed here. Click **Run Analysis**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/FrequenciesMenu.jpg" width="700" alt="Frequencies Analysis form with Ill selected in the Frequency Of list">
+
+The results show the frequency distribution of the `Ill` variable.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/IllFrequenciesResults.jpg" width="700" alt="Frequencies Analysis results for Ill, showing 116 not ill and 193 ill">
+
+Of the 309 attendees in the dataset, **193 (62.5%) were ill** and **116 (37.5%) were not ill**. The Wilson 95% confidence limits confirm this is a substantial attack rate — between 57% and 68% of attendees became ill.
+
+This high attack rate is consistent with a common-source foodborne outbreak. The next step is to look at which foods were associated with illness.
+
+---
+
 *More steps coming soon.*
