@@ -263,4 +263,83 @@ Before moving on, click **Clear Filters** to restore the full 309-row dataset.
 
 ---
 
-*More steps coming soon.*
+## Step 11 — Logistic Regression: Adjusted Odds Ratios
+
+The Tables Analysis in Step 8 examined each food separately. **Logistic Regression** lets us model both ChefSalad and EggSaladSandwich simultaneously, producing **adjusted odds ratios** — the association of each food with illness after accounting for the other. This is important because many attendees ate both foods, and unadjusted estimates may conflate the two exposures.
+
+Click **Logistic Regression** in the sidebar. Select **Ill** as the Outcome Variable and check both **ChefSalad** and **EggSaladSandwich** as Exposure Variables. Leave the Match Variable at none (this option is for matched case-control studies). Click **Run Analysis**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/LogisticA.jpg" width="700" alt="Logistic Regression form with Ill as outcome and ChefSalad and EggSaladSandwich selected">
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/LogisticB.jpg" width="700" alt="Logistic Regression results showing adjusted odds ratios for ChefSalad and EggSaladSandwich">
+
+After adjusting for each other, both foods remain independently and highly significantly associated with illness:
+
+- **ChefSalad**: adjusted OR 3.14 (95% CI 1.60–6.15, p = 0.0008)
+- **EggSaladSandwich**: adjusted OR 2.83 (95% CI 1.53–5.25, p = 0.0009)
+
+The model converged in 4 iterations on all 309 cases. The Model Tests confirm the overall fit is highly significant.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/LogisticC.jpg" width="700" alt="Logistic Regression model tests showing Score and Likelihood Ratio tests both significant">
+
+Both the Score test (p = 0.0006) and Likelihood Ratio test (p = 0.0004) reject the null that neither food is associated with illness. Each egg-containing food independently more than doubles the odds of becoming ill, even after adjusting for the other.
+
+---
+
+## Step 12 — Log-Binomial Regression: Adjusted Risk Ratios
+
+With a binary outcome and a common event (62.5% of attendees were ill), odds ratios can substantially overestimate risk ratios. **Log-Binomial Regression** models the same relationship but produces **adjusted risk ratios** directly — which are generally easier to communicate to non-technical audiences ("eating chef salad was associated with 40% higher risk of illness" is more intuitive than an odds ratio of 3.1).
+
+Click **Log-Binomial Regression**. Select the same variables — **Ill** as Outcome, **ChefSalad** and **EggSaladSandwich** as Exposures — and click **Run Analysis**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/LogBinomialA.jpg" width="700" alt="Log-Binomial Regression form with Ill as outcome and ChefSalad and EggSaladSandwich selected">
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/LogBinomialB.jpg" width="700" alt="Log-Binomial Regression results showing adjusted risk ratios for ChefSalad and EggSaladSandwich">
+
+The model converged in 7 iterations on all 309 cases. Both exposures are again independently significant:
+
+- **ChefSalad**: adjusted RR 1.40 (95% CI 1.12–1.76, p = 0.0037)
+- **EggSaladSandwich**: adjusted RR 1.33 (95% CI 1.13–1.58, p = 0.0009)
+
+Comparing to the Logistic Regression: the odds ratios (3.14 and 2.83) are substantially larger than the risk ratios (1.40 and 1.33). This divergence is expected and well understood — when the outcome is common, the odds ratio is a poor approximation of the risk ratio and always overstates it. The log-binomial risk ratios are the more appropriate and interpretable measure here.
+
+**Overall conclusion:** After adjusting for each other, eating chef salad was associated with 40% higher risk of illness and eating egg salad sandwich with 33% higher risk. Both egg-containing foods were independently implicated as vehicles in this outbreak.
+
+---
+
+## Step 13 — Linear Regression with a Different Dataset
+
+Linear Regression requires a continuous outcome variable. The Salmonellosis dataset does not provide a good example, but **BabyBloodPressure.json** — another Epi Info sample dataset — does. It records systolic blood pressure, age in days, and birthweight for a small group of infants.
+
+To load a new dataset, click **EIAnalysis** in the top-left header (or simply refresh the page in your browser). This returns you to the Load Data File screen and clears the current working dataset. Load **BabyBloodPressure.json** from the `sample_data` folder.
+
+Click **Linear Regression** in the sidebar. Select **SystolicBlood** as the Outcome Variable and check both **AgeInDays** and **Birthweight** as Exposure Variables. Click **Run Analysis**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/LinearA.jpg" width="700" alt="Linear Regression form with SystolicBlood as outcome and AgeInDays and Birthweight selected">
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/LinearB.jpg" width="700" alt="Linear Regression results for SystolicBlood predicted by AgeInDays and Birthweight">
+
+The results show a model with an excellent fit:
+
+- **r² = 0.88** — the two predictors together explain 88% of the variance in systolic blood pressure.
+- **AgeInDays**: coefficient 5.89 (95% CI 4.42–7.36, p < 0.000001) — each additional day of age is associated with approximately 5.9 mmHg higher systolic blood pressure, holding birthweight constant.
+- **Birthweight**: coefficient 0.13 (95% CI 0.05–0.20, p = 0.003) — each additional gram of birthweight is associated with 0.13 mmHg higher systolic blood pressure, holding age constant.
+
+The ANOVA table confirms the overall model is highly significant (F = 48.08 on 2 and 13 degrees of freedom). Both predictors are independently and significantly associated with systolic blood pressure.
+
+---
+
+## Summary
+
+This tutorial walked through a complete epidemiologic investigation of a Salmonella outbreak using EIAnalysis:
+
+1. **Loaded** the Salmonellosis dataset and explored its 86 variables
+2. **Frequencies Analysis** established the overall attack rate (62.5%)
+3. **Filter** demonstrated restricting the dataset to a subgroup and building compound OR/AND conditions
+4. **Means Analysis** revealed that ill attendees were significantly younger, and showed how Add/Update Variable can repair missing data by computing Age from DOB
+5. **Tables Analysis** screened all 14 food exposures simultaneously and used the sortable Summary table to identify ChefSalad and EggSaladSandwich as the strongest candidates
+6. **Add/Update Variable** (Assigned Expression) created the combined `AteEggs` variable, which showed a striking and highly significant association with illness
+7. **Logistic Regression** and **Log-Binomial Regression** confirmed that both egg-containing foods were independently associated with illness after adjusting for each other, and illustrated the practical difference between odds ratios and risk ratios
+8. **Linear Regression** on the BabyBloodPressure dataset demonstrated modeling a continuous outcome
+
+The investigation concluded that the egg-containing foods — chef salad and egg salad sandwich — were the vehicles responsible for the outbreak.
