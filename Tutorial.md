@@ -10,7 +10,7 @@ Along the way we will load data, run descriptive analyses, create new variables,
 
 When you first open EIAnalysis, the application displays the **Load Data File** screen. No data has been loaded yet.
 
-![EIAnalysis at startup, showing the Load Data File screen](https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/Start.jpg)
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/Start.jpg" width="700" alt="EIAnalysis at startup, showing the Load Data File screen">
 
 The interface is simple: a **Choose file** button to select a JSON data file from your computer, and a **Load File** button to load it into the working dataset. Once data is loaded, the analysis tools become available in the left sidebar.
 
