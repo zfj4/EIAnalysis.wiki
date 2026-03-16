@@ -176,7 +176,7 @@ The chi-square tests confirm this.
 
 All p-values are well above 0.05 (uncorrected χ² p = 0.32, Fisher exact 2-tail p = 0.40). Caesar salad does not appear to be the vehicle.
 
-The same pattern repeats for most foods individually. Rather than reading through 14 tables, scroll to the bottom where the **Summary** table compares all 14 exposures side by side, sorted alphabetically by default.
+The same pattern repeats for most foods individually. Rather than reading through 14 tables, scroll to the top where the **Summary** table compares all 14 exposures side by side, sorted alphabetically by default.
 
 <img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/TablesSummary.jpg" width="700" alt="Summary table showing odds ratios and risk ratios for all 14 food exposures, sorted alphabetically">
 
