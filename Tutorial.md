@@ -59,4 +59,28 @@ This high attack rate is consistent with a common-source foodborne outbreak. The
 
 ---
 
+## Step 4 — Counting the Ill Using a Filter
+
+The Frequencies Analysis above told us how many attendees were ill. Another way to answer the same question is with a **Filter**. A filter restricts the working dataset to rows that match a condition — all subsequent analyses then run on only those rows. This is useful when you want to focus a series of analyses on a specific subgroup.
+
+Click **Filter** in the left sidebar. The Filter Data form appears with a **Variable** dropdown, a **Condition** dropdown, and a **Value** field.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/FilterMenu.jpg" width="700" alt="Filter Data form with no selections made">
+
+Select **Ill** as the Variable. The Condition defaults to **is equal to**. Select **1** as the Value, then click **Filter**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/IllFilterSelections.jpg" width="700" alt="Filter Data form with Ill is equal to 1 selected">
+
+The filter is applied and the results confirm **193 rows** remain in the working dataset — the 193 ill attendees, matching the count from the Frequencies Analysis.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/IllFilterResults.jpg" width="700" alt="Filter Applied showing Ill is equal to 1 with 193 rows in working dataset">
+
+Any analysis run now would operate on only those 193 ill attendees. For this tutorial we want to keep the full dataset, so click **Clear Filters**. The working dataset is restored to all 309 rows.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/IllFilterCleared.jpg" width="700" alt="Filters Cleared showing all filters cleared and 309 rows restored">
+
+Filters can be stacked and combined with OR conditions, making them a powerful tool for focusing analyses on any subgroup of interest. We will use filters again later in this tutorial.
+
+---
+
 *More steps coming soon.*
