@@ -83,4 +83,22 @@ Filters can be stacked and combined with OR conditions, making them a powerful t
 
 ---
 
+## Step 5 — Is Age Associated with Illness?
+
+A natural first question is whether age plays a role: were older or younger attendees more likely to get sick? We can test this with **Means Analysis**, which computes descriptive statistics for a numeric variable and, when a cross-tabulation variable is provided, compares the means between groups using a t-test and ANOVA.
+
+Click **Means Analysis** in the sidebar. Select **Age** as the **Means Of** variable and **Ill** as the **Cross-tabulate** variable, then click **Run Analysis**.
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/MeansMenu.jpg" width="700" alt="Means Analysis form empty">
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/MeansAgeIllSelections.jpg" width="700" alt="Means Analysis form with Age and Ill selected">
+
+<img src="https://raw.githubusercontent.com/zfj4/EIAnalysis/main/screenshots/MeansAgeIllResults.jpg" width="700" alt="Means Analysis results for Age by Ill, showing only 10 observations">
+
+The results reveal a problem: only **10 of the 309 rows** have a value for `Age` — 1 in the not-ill group and 9 in the ill group. The remaining 299 rows have missing age data. With a sample this small, no meaningful conclusion can be drawn and no valid t-test can be run for the not-ill group (a group of 1 has zero variance).
+
+The `Age` variable is missing for nearly all attendees, but the dataset does include `DOB` (date of birth). In the next step we will use **Add/Update Variable** to compute `Age` from `DOB`, giving us a complete age variable for the full dataset.
+
+---
+
 *More steps coming soon.*
