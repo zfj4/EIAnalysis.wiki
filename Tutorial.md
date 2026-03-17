@@ -2,7 +2,7 @@
 
 The EIAnalysis application serves as an interface for the <a href="https://github.com/Epi-Info/epiinfo">epiinfo</a> Python package and provides much of the data management and analysis functionality as the <a href="https://github.com/Epi-Info/Epi-Info-Community-Edition">Epi Info 7</a> Analysis Dashboard.
 
-This tutorial demonstrates many of the features of EIAnalysis by working through a real epidemiologic investigation scenario. We will use **Salmonellosis**, one of Epi Info's classic sample datasets, which describes a fictional Salmonella outbreak at a company picnic. Our goal is to identify which food was responsible for making people ill.
+This tutorial is based on an old CDC Epi Info course. (That is why the date in Step 6 is in 2012.) It demonstrates many of the features of EIAnalysis by working through a real epidemiologic investigation scenario. We will use **Salmonellosis**, one of Epi Info's classic sample datasets, which describes a fictional Salmonella outbreak at a company picnic. Our goal is to identify which food was responsible for making people ill.
 
 Along the way we will load data, run descriptive analyses, create new variables, and use regression tools — the same steps an epidemiologist would take in a real outbreak investigation.
 
